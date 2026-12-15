@@ -83,7 +83,7 @@ establish_binds () {
         -B $prevalence_metadata:/opt/user/prevalence_metadata"; fi
 }
 
-eval $(yml config_v*.yaml)
+eval $(yml config_${mip_version}.yaml)
 establish_binds
 
 ##########################################
