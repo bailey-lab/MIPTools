@@ -6,7 +6,7 @@ abstract: >-
   MIPTools is a suite of computational tools for molecular inversion probe
   (MIP) design, data processing (wrangling), variant calling, and analysis.
 authors:
-  - given-names: George
+  - given-names: George A.
     family-names: Tollefson
   - given-names: Alfred
     family-names: Simkin
