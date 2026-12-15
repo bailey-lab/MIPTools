@@ -2,7 +2,9 @@ name: Tests
 on:
   push:
     branches: [main, dev, 2026_dev_branch]
+    paths-ignore: ["**.md", "**.rst", "docs/**", "CITATION.cff", "LICENSE", ".gitignore"]
   pull_request:
+    paths-ignore: ["**.md", "**.rst", "docs/**", "CITATION.cff", "LICENSE", ".gitignore"]
   workflow_dispatch:
 
 jobs:
