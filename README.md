@@ -7,6 +7,7 @@
 SemVer)](https://img.shields.io/github/v/release/bailey-lab/MIPTools)
 [![Documentation Status](https://readthedocs.org/projects/miptools/badge/?version=latest)](https://miptools.readthedocs.io/en/latest/?badge=latest)
 ![License](https://img.shields.io/github/license/bailey-lab/MIPTools)
+[![Singularity image](https://img.shields.io/badge/Singularity_image-v0.5.0-blue)](https://baileylab.brown.edu/MIPTools/download/)
 
 MIPTools is a suite of computational tools that are used for molecular
 inversion probe design, data processing, and analysis.
