@@ -77,3 +77,35 @@ def test_output_final_table_script(tmp_path):
     lines = gzip.open(final, "rt").read().splitlines()
     assert lines[0] == header.strip()
     assert lines[1:] == ["s1\tt1\t3", "s2\tt2\t5"]  # sorted, missing target skipped
+
+
+def test_convert_pmo_script(tmp_path):
+    """convert_pmo.py writes panel, microhaplotype and combined PMO files as valid JSON."""
+    import json
+    import sys
+    sys.path.insert(0, os.path.join(REPO, "src", "pmo_scripts"))
+    arms = tmp_path / "mipArms.txt"
+    arms.write_text(
+        "mip_id\tmip_family\textension_arm\tligation_arm\n"
+        "m1_ref\tm1\tACGTACGT\tTTGGCCAA\n"
+        "m2_ref\tm2\tGGGTTTAA\tCCCAAATT\n")
+    table = tmp_path / "allInfo.tsv.gz"
+    with gzip.open(table, "wt") as f:
+        f.write("s_Sample\tp_targetName\tc_seq\tc_barcodeCnt\n"
+                "s1\tm1\tACGTAA\t5\n"
+                "s1\tm2\tGGTTCC\t3\n"
+                "s2\tm1\tACGTTT\t7\n")
+    out = {k: str(tmp_path / f"{k}.json") for k in ("panel_pmo", "microhaplotype_pmo", "combined_pmo")}
+    stub = types.SimpleNamespace(
+        input=types.SimpleNamespace(final_table=str(table), mip_arms=str(arms)),
+        params=types.SimpleNamespace(species_ID=36329, genome_URL="u", gff_URL="g", panel_ID="P",
+                                     genome_name="n", genome_version="v", wrangled_name="run1"),
+        output=types.SimpleNamespace(**out))
+    script = os.path.join(REPO, "snakemake/scripts/convert_pmo.py")
+    exec(compile(open(script).read(), script, "exec"), {"snakemake": stub})
+    panel = json.load(open(out["panel_pmo"]))
+    mhaps = json.load(open(out["microhaplotype_pmo"]))
+    combined = json.load(open(out["combined_pmo"]))  # one JSON document, not two concatenated
+    assert "panel_info" in panel
+    assert "microhaplotypes_detected" in mhaps
+    assert combined == {**panel, **mhaps}

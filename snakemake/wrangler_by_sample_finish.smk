@@ -37,9 +37,26 @@ final_dict = {
 		output_folder + "/analysis/populationClustering/{target}/analysis/log.txt",
 		target=all_targets,
 	),
-	6: [output_folder+'/saved_panels/'+config['probe_set']+'.json', output_folder + "/extractInfoSummary.tsv.gz"]
-
+	6: [output_folder + "/extractInfoSummary.tsv.gz"],
 }
+
+# Optional PMO (portable microhaplotype object) output; off unless make_pmo: true.
+make_pmo = str(config.get("make_pmo", False)).strip().lower() in ("true", "yes", "1")
+if make_pmo:
+	pmo_keys = ["species_ID", "genome_URL", "gff_URL", "genome_name", "genome_version", "run_ID"]
+	missing_pmo_keys = [key for key in pmo_keys if config.get(key) in (None, "")]
+	if missing_pmo_keys:
+		raise ValueError(
+			"make_pmo is true but these config settings are missing or empty: "
+			+ ", ".join(missing_pmo_keys)
+		)
+	pmo_panel = output_folder + "/saved_panels/" + config["probe_set"] + ".json"
+	pmo_microhaps = output_folder + "/saved_microhaps/" + str(config["run_ID"]) + ".json"
+	pmo_combined = (
+		output_folder + "/final_PMO/" + config["probe_set"] + "_" + str(config["run_ID"]) + ".json"
+	)
+	final_dict[6].append(pmo_combined)
+
 output_choice = config["output_choice"]
 final_out = final_dict[output_choice]
 
@@ -230,21 +247,23 @@ rule concatenate_summary_files:
 			| pigz > {output.stitch_info_by_target}
 		"""
 
-rule convert_pmo:
-	input:
-		final_table=output_folder + "/allInfo.tsv.gz",
-		mip_arms=output_folder + "/mip_ids/mipArms.txt"
-	params:
-		species_ID=config['species_ID'],
-		genome_URL=config['genome_URL'],
-		gff_URL=config['gff_URL'],
-		panel_ID=config['probe_set'],
-		genome_name=config['genome_name'],
-		genome_version=config['genome_version'],
-		wrangled_name=config['run_ID']
-	output:
-		panel_pmo=output_folder+'/saved_panels/'+config['probe_set']+'.json',
-		microhaplotype_pmo=output_folder+'/saved_microhaps/'+config['run_ID']+'.json',
-		combined_pmo=output_folder+'/final_PMO/'+config['probe_set']+'_'+config['run_ID']+'.json'
-	script:
-		'scripts/convert_pmo.py'
+if make_pmo:
+
+	rule convert_pmo:
+		input:
+			final_table=output_folder + "/allInfo.tsv.gz",
+			mip_arms=output_folder + "/mip_ids/mipArms.txt",
+		params:
+			species_ID=config["species_ID"],
+			genome_URL=config["genome_URL"],
+			gff_URL=config["gff_URL"],
+			panel_ID=config["probe_set"],
+			genome_name=config["genome_name"],
+			genome_version=config["genome_version"],
+			wrangled_name=config["run_ID"],
+		output:
+			panel_pmo=pmo_panel,
+			microhaplotype_pmo=pmo_microhaps,
+			combined_pmo=pmo_combined,
+		script:
+			"scripts/convert_pmo.py"
