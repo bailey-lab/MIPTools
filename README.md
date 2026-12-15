@@ -2,6 +2,7 @@
 
 <!-- [![Build Singularity](https://github.com/bailey-lab/MIPTools/actions/workflows/build-container.yaml/badge.svg)](https://github.com/bailey-lab/MIPTools/actions/workflows/build-container.yaml) -->
 
+[![Tests](https://github.com/bailey-lab/MIPTools/actions/workflows/tests.yaml/badge.svg?branch=2026_dev_branch)](https://github.com/bailey-lab/MIPTools/actions/workflows/tests.yaml?query=branch%3A2026_dev_branch)
 ![GitHub release (latest
 SemVer)](https://img.shields.io/github/v/release/bailey-lab/MIPTools)
 [![Documentation Status](https://readthedocs.org/projects/miptools/badge/?version=latest)](https://miptools.readthedocs.io/en/latest/?badge=latest)
