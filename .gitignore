@@ -17,3 +17,6 @@ bcl2fastq2-v2-20-0-linux-x86-64.zip
 base_resources/def_files/
 .cache/
 .snakemake/
+
+# Claude Code local settings
+.claude/
