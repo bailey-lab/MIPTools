@@ -80,11 +80,22 @@ wrangler_file: allInfo.tsv.gz
 ################################################################################
 ##                            PMO settings                                    ##
 ################################################################################
+# Optional: also write the wrangled results as PMO (portable microhaplotype
+# object) JSON files. Off by default. If set to true, every setting below must
+# be filled in, and the wrangler writes (inside wrangler_folder):
+#   saved_panels/<probe_set>.json, saved_microhaps/<run_ID>.json and
+#   final_PMO/<probe_set>_<run_ID>.json (panel + microhaplotypes combined)
+make_pmo: false
+# NCBI taxonomy ID of the target species (36329 = Plasmodium falciparum 3D7)
 species_ID: 36329
+# where the reference genome (fasta) and its annotation (gff) can be downloaded
 genome_URL: 'some_URL'
 gff_URL: 'some_gff'
+# name and version of the reference genome used
 genome_name: 'modified plasmodb'
 genome_version: 'genome_version'
+# a name for this wrangling run; used in the PMO file names
+run_ID: 'my_run'
 
 # abbreviated name of the species of interest. Must match a value found
 # in the first column of file_locations.tsv (from species_resources directory)

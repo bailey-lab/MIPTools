@@ -94,7 +94,7 @@ main_menu (){
         case $opt in
             "edit config")
                 ./micro config_$mip_version.yaml
-                eval $(yml config*.yaml)
+                eval $(yml config_$mip_version.yaml)
                 break
                 ;;
             "run wrangler")

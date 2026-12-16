@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use MIPTools, please cite it using the metadata below."
+title: "MIPTools"
+type: software
+abstract: >-
+  MIPTools is a suite of computational tools for molecular inversion probe
+  (MIP) design, data processing (wrangling), variant calling, and analysis.
+authors:
+  - given-names: George A.
+    family-names: Tollefson
+    affiliation: "Department of Pathology and Laboratory Medicine, Brown University, Providence, RI, USA; Center for Computational Molecular Biology, Brown University, Providence, RI, USA"
+    orcid: "https://orcid.org/0000-0002-7924-7844"
+  - given-names: Alfred
+    family-names: Simkin
+    affiliation: "Department of Pathology and Laboratory Medicine, Brown University, Providence, RI, USA; Center for Computational Molecular Biology, Brown University, Providence, RI, USA"
+    orcid: "https://orcid.org/0000-0001-9408-0053"
+  - given-names: Nicholas J.
+    family-names: Hathaway
+    affiliation: "EPPIcenter Research Program, Division of HIV, Infectious Diseases, and Global Medicine, Department of Medicine, University of California, San Francisco, CA, USA"
+  - given-names: Charlie
+    family-names: Simkin
+    affiliation: "Independent Researcher, USA"
+  - given-names: Abebe A.
+    family-names: Fola
+    affiliation: "Department of Pathology and Laboratory Medicine, Brown University, Providence, RI, USA; Center for Computational Molecular Biology, Brown University, Providence, RI, USA"
+  - given-names: Karamoko
+    family-names: Niare
+    affiliation: "Department of Pathology and Laboratory Medicine, Brown University, Providence, RI, USA; Center for Computational Molecular Biology, Brown University, Providence, RI, USA"
+  - given-names: Aris
+    family-names: Paschalidis
+    affiliation: "Department of Pathology and Laboratory Medicine, Brown University, Providence, RI, USA; Center for Computational Molecular Biology, Brown University, Providence, RI, USA"
+  - given-names: Neeva
+    family-names: Wernsman Young
+    affiliation: "Department of Pathology and Laboratory Medicine, Brown University, Providence, RI, USA; Center for Computational Molecular Biology, Brown University, Providence, RI, USA"
+  - given-names: Jonathan
+    family-names: Julliano
+    affiliation: "Institute for Global Health and Infectious Diseases, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA"
+  - given-names: Ozkan
+    family-names: Aydemir
+    affiliation: "Program in Molecular Medicine, Chan Medical School, University of Massachusetts, Worcester, MA, USA"
+    orcid: "https://orcid.org/0000-0002-3458-6527"
+  - given-names: Jeffrey A.
+    family-names: Bailey
+    affiliation: "Department of Pathology and Laboratory Medicine, Brown University, Providence, RI, USA; Center for Computational Molecular Biology, Brown University, Providence, RI, USA"
+    orcid: "https://orcid.org/0000-0002-6899-8204"
+repository-code: "https://github.com/bailey-lab/MIPTools"
+url: "https://miptools.readthedocs.io"
+license: MIT
+keywords:
+  - molecular inversion probes
+  - MIP
+  - targeted sequencing
+  - variant calling
+  - Plasmodium falciparum
