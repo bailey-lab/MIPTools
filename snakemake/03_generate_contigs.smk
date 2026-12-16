@@ -77,6 +77,8 @@ rule generate_contigs:
 		freebayes_settings=config["freebayes_settings"],
 		wdir=output_folder,
 		settings_file="settings.txt",
+	# thread count is not a rerun trigger, unlike params (issue #89)
+	threads: config["general_cpu_count"]
 	# resources below are currently not utilized - haven't figured out a way to
 	# get singularity profile, slurm profile, and high ulimits all at once.
 	resources:
