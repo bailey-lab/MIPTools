@@ -10,6 +10,9 @@ options=snakemake.params['freebayes_settings']
 targets_file=snakemake.params.targets_file
 
 settings = mip.get_analysis_settings(wdir+'/'+settings_file)
+# use the thread count snakemake allots this job (general_cpu_count, capped by
+# --cores) rather than the value recorded in settings.txt (issue #89)
+settings['processorNumber'] = snakemake.threads
 freebayes_command_dict_yaml = open(wdir + '/freebayes_command_dict.yaml','w')
 contig_vcf_gz_paths_yaml = open(wdir + '/contig_vcf_gz_paths.yaml','w')
 

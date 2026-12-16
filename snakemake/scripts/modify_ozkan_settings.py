@@ -10,7 +10,11 @@ import subprocess
 import mip_functions as mip
 
 temp_settings_file = snakemake.params['template_settings']
-processor_number=snakemake.params['processor_number']
+# CPU counts come from the config, not params, so changing them does not rerun
+# this rule (issue #89). They are recorded in settings.txt for reference only;
+# generate_contigs uses the thread count snakemake gives it at run time.
+processor_number=snakemake.config['general_cpu_count']
+freebayes_threads=snakemake.config['freebayes_cpu_count']
 bwa_extra=snakemake.params['bwa_extra']
 species=snakemake.params['species']
 probe_set = snakemake.params['probe_set']
@@ -18,7 +22,6 @@ wdir=snakemake.params['wdir']
 min_haplotype_barcodes=snakemake.params['min_haplotype_barcodes']
 min_haplotype_samples=snakemake.params['min_haplotype_samples']
 min_haplotype_sample_fraction=snakemake.params['min_haplotype_sample_fraction']
-freebayes_threads=snakemake.params['freebayes_threads']
 
 # extract the settings template
 settings = mip.get_analysis_settings(temp_settings_file)

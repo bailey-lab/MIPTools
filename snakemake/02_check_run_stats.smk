@@ -49,13 +49,15 @@ rule modify_ozkan_settings:
 	copies Ozkan's default settings, plus any user updated settings, to an
 	output folder alongside the data for later reference.
 	"""
+	# general_cpu_count and freebayes_cpu_count are deliberately not params:
+	# snakemake reruns a rule (and everything downstream) when its params change,
+	# and CPU counts do not change results (issue #89). The script reads them from
+	# the config instead.
 	params:
 		template_settings=base_resources + "/templates/analysis_settings_templates/settings.txt",
-		processor_number=config["general_cpu_count"],
 		bwa_extra=config["bwa_extra"],
 		species=config["species"],
 		probe_set=config["probe_set"].strip(),
-		freebayes_threads=config["freebayes_cpu_count"],
 		min_haplotype_barcodes=config["min_haplotype_barcodes"],
 		min_haplotype_samples=config["min_haplotype_samples"],
 		min_haplotype_sample_fraction=config["min_haplotype_sample_fraction"],

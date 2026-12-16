@@ -109,3 +109,19 @@ def test_convert_pmo_script(tmp_path):
     assert "panel_info" in panel
     assert "microhaplotypes_detected" in mhaps
     assert combined == {**panel, **mhaps}
+
+
+def test_modify_ozkan_settings_reads_cpu_counts_from_config(tmp_path):
+    """CPU counts come from the config, not rule params, so changing them does not rerun the rule (#89)."""
+    template = os.path.join(REPO, "base_resources/templates/analysis_settings_templates/settings.txt")
+    params = {"template_settings": template, "bwa_extra": ["-t", "4"], "species": "pf",
+              "probe_set": "DR23K", "wdir": str(tmp_path), "min_haplotype_barcodes": 1,
+              "min_haplotype_samples": 1, "min_haplotype_sample_fraction": 0.0001}
+    stub = types.SimpleNamespace(params=params,
+                                 config={"general_cpu_count": 7, "freebayes_cpu_count": 3})
+    script = os.path.join(REPO, "snakemake/scripts/modify_ozkan_settings.py")
+    exec(compile(open(script).read(), script, "exec"), {"snakemake": stub})
+    settings = mip.get_analysis_settings(str(tmp_path / "settings.txt"))
+    assert str(settings["processorNumber"]) == "7"
+    assert str(settings["freebayes_threads"]) == "3"
+    assert str(settings["species"]) == "pf"
